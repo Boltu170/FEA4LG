@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Statements - Visual Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'IBM Plex Sans', sans-serif;
+        background: #fefce8;
+        color: #000;
+        line-height: 1.6;
+    }
+
+    .page {
+        min-height: 100vh;
+        padding: 40px;
+        display: none;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .header h1 {
+        font-size: 42px;
+        color: #1e40af;
+        margin-bottom: 10px;
+    }
+
+    .header p {
+        font-size: 18px;
+        color: #4b5563;
+    }
+
+    /* Income Statement Visual */
+    .flow-diagram {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .flow-box {
+        background: #fef3c7;
+        border: 3px solid #000;
+        padding: 25px;
+        margin: 20px 0;
+        border-radius: 8px;
+        position: relative;
+        box-shadow: 4px 4px 0 #000;
+    }
+
+    .flow-box.revenue {
+        background: #dbeafe;
+    }
+
+    .flow-box.calculation {
+        background: #fef3c7;
+    }
+
+    .flow-box.result {
+        background: #dcfce7;
+    }
+
+    .flow-box.final {
+        background: #fce7f3;
+    }
+
+    .flow-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .flow-label {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e40af;
+    }
+
+    .flow-amount {
+        font-size: 28px;
+        font-weight: 700;
+        color: #000;
+    }
+
+    .flow-operator {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 700;
+        margin: 10px 0;
+        color: #dc2626;
+    }
+
+    .annotation {
+        position: absolute;
+        right: -250px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #e0e7ff;
+        border: 2px solid #4338ca;
+        padding: 15px;
+        border-radius: 8px;
+        width: 220px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .annotation::before {
+        content: '';
+        position: absolute;
+        left: -20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 20px solid #4338ca;
+    }
+
+    /* Balance Sheet Visual */
+    .balance-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .balance-side {
+        border: 4px solid #000;
+        border-radius: 12px;
+        padding: 30px;
+        background: white;
+        box-shadow: 6px 6px 0 #000;
+    }
+
+    .balance-side h2 {
+        text-align: center;
+        color: #1e40af;
+        font-size: 28px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #1e40af;
+    }
+
+    .balance-section {
+        margin: 20px 0;
+        padding: 20px;
+        border-left: 4px solid #f59e0b;
+        background: #fef3c7;
+    }
+
+    .balance-section.non-current {
+        border-left-color: #8b5cf6;
+        background: #f3e8ff;
+    }
+
+    .balance-section.current {
+        border-left-color: #10b981;
+        background: #d1fae5;
+    }
+
+    .balance-section.equity {
+        border-left-color: #ec4899;
+        background: #fce7f3;
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e40af;
+        margin-bottom: 15px;
+    }
+
+    .section-items {
+        margin-left: 15px;
+    }
+
+    .item-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        font-size: 16px;
+    }
+
+    .item-row.total {
+        border-top: 2px solid #000;
+        margin-top: 10px;
+        padding-top: 10px;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .grand-total {
+        margin-top: 30px;
+        padding: 20px;
+        background: #1e40af;
+        color: white;
+        text-align: center;
+        border-radius: 8px;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    /* Exercise Styles */
+    .exercise-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: white;
+        border: 4px solid #000;
+        border-radius: 12px;
+        padding: 40px;
+        box-shadow: 8px 8px 0 #000;
+    }
+
+    .exercise-title {
+        font-size: 28px;
+        color: #1e40af;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #1e40af;
+    }
+
+    .data-table {
+        width: 100%;
+        margin: 30px 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 2px solid #000;
+    }
+
+    .data-table td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #d1d5db;
+    }
+
+    .data-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .data-table td:first-child {
+        font-weight: 600;
+        background: #f9fafb;
+        width: 60%;
+        border-right: 2px solid #d1d5db;
+    }
+
+    .data-table td:last-child {
+        text-align: right;
+        font-weight: 600;
+        font-family: 'Courier New', monospace;
+        width: 40%;
+    }
+
+    .answer-section {
+        margin-top: 40px;
+        padding: 30px;
+        background: #f0f9ff;
+        border: 3px solid #0ea5e9;
+        border-radius: 8px;
+        display: none;
+    }
+
+    .answer-section.show {
+        display: block;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* PROPER 2-COLUMN FINANCIAL STATEMENT TABLE */
+    .financial-statement-table {
+        width: 100%;
+        margin: 20px 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 3px solid #000;
+        background: white;
+    }
+
+    .financial-statement-table thead {
+        background: #1e40af;
+        color: white;
+    }
+
+    .financial-statement-table th {
+        padding: 15px;
+        text-align: left;
+        font-weight: 700;
+        border-bottom: 3px solid #000;
+    }
+
+    .financial-statement-table th:last-child,
+    .financial-statement-table th:nth-child(2) {
+        text-align: right;
+        width: 18%;
+    }
+
+    .financial-statement-table th:first-child {
+        width: 64%;
+    }
+
+    .financial-statement-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .financial-statement-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .financial-statement-table td:first-child {
+        font-weight: 500;
+    }
+
+    .financial-statement-table td:nth-child(2),
+    .financial-statement-table td:last-child {
+        text-align: right;
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+    }
+
+    .financial-statement-table tr.section-header td {
+        background: #f3f4f6;
+        font-weight: 700;
+        color: #1e40af;
+        border-top: 2px solid #000;
+        border-bottom: 2px solid #000;
+    }
+
+    .financial-statement-table tr.indent-1 td:first-child {
+        padding-left: 40px;
+    }
+
+    .financial-statement-table tr.indent-2 td:first-child {
+        padding-left: 60px;
+    }
+
+    .financial-statement-table tr.subtotal {
+        background: #fef3c7;
+        font-weight: 700;
+    }
+
+    .financial-statement-table tr.subtotal td {
+        border-top: 2px solid #92400e;
+        border-bottom: 2px solid #92400e;
+    }
+
+    .financial-statement-table tr.total {
+        background: #dcfce7;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .financial-statement-table tr.total td {
+        border-top: 3px double #000;
+        border-bottom: 3px double #000;
+    }
+
+    /* Cash Flow Visual */
+    .cashflow-visual {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .cashflow-section {
+        margin: 30px 0;
+        border: 3px solid #000;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 6px 6px 0 #000;
+    }
+
+    .cashflow-header {
+        background: #1e40af;
+        color: white;
+        padding: 20px;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .cashflow-content {
+        padding: 25px;
+        background: white;
+    }
+
+    .cashflow-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 17px;
+    }
+
+    .cashflow-item:last-child {
+        border-bottom: none;
+    }
+
+    .cashflow-item.total {
+        background: #fef3c7;
+        padding: 15px;
+        margin: 10px -25px -25px -25px;
+        border-top: 3px solid #000;
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    /* Navigation */
+    .navigation {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 15px;
+        background: white;
+        padding: 15px 30px;
+        border-radius: 50px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        border: 2px solid #000;
+        z-index: 1000;
+    }
+
+    .nav-btn {
+        background: #1e40af;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    .nav-btn:hover {
+        background: #1e3a8a;
+        transform: translateY(-2px);
+    }
+
+    .nav-btn:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .show-answer-btn {
+        background: #059669;
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: 600;
+        margin-top: 30px;
+        transition: all 0.3s ease;
+        font-family: 'IBM Plex Sans', sans-serif;
+        box-shadow: 4px 4px 0 #000;
+    }
+
+    .show-answer-btn:hover {
+        background: #047857;
+        transform: translateY(-2px);
+        box-shadow: 6px 6px 0 #000;
+    }
+
+    .page-indicator {
+        text-align: center;
+        font-size: 14px;
+        color: #6b7280;
+        margin-top: 20px;
+    }
+
+    .company-tag {
+        display: inline-block;
+        background: #1e40af;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .info-box {
+        margin-top: 25px;
+        padding: 20px;
+        background: #fef3c7;
+        border-left: 4px solid #f59e0b;
+        border-radius: 4px;
+    }
+
+    @media (max-width: 1024px) {
+        .annotation {
+            position: static;
+            transform: none;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .annotation::before {
+            display: none;
+        }
+
+        .balance-container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .page {
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+        }
+
+        .flow-amount {
+            font-size: 22px;
+        }
+
+        .financial-statement-table {
+            font-size: 14px;
+        }
+
+        .financial-statement-table td {
+            padding: 8px 10px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Page 1: Income Statement Visual -->
+    <div class="page active" id="page1">
+        <div class="header">
+            <h1>Income Statement Visual Guide</h1>
+            <p>How Netflix calculates profit from revenue</p>
+            <div class="company-tag">NETFLIX Q3 2024</div>
+        </div>
+
+```
+    <div class="flow-diagram">
+        <div class="flow-box revenue">
+            <div class="flow-content">
+                <span class="flow-label">Revenue (Sales)</span>
+                <span class="flow-amount">$9,825M</span>
+            </div>
+            <div class="annotation">Income from streaming subscriptions worldwide</div>
+        </div>
+
+        <div class="flow-operator">LESS (−)</div>
+
+        <div class="flow-box calculation">
+            <div class="flow-content">
+                <span class="flow-label">Cost of Sales</span>
+                <span class="flow-amount">$6,200M</span>
+            </div>
+            <div class="annotation">Direct costs: content production, licensing fees for shows & movies</div>
+        </div>
+
+        <div class="flow-operator">EQUALS (=)</div>
+
+        <div class="flow-box result">
+            <div class="flow-content">
+                <span class="flow-label">Gross Profit</span>
+                <span class="flow-amount">$3,625M</span>
+            </div>
+            <div class="annotation">Profit from core streaming business before operating costs</div>
+        </div>
+
+        <div class="flow-operator">LESS (−)</div>
+
+        <div class="flow-box calculation">
+            <div class="flow-content">
+                <span class="flow-label">Operating Expenses</span>
+                <span class="flow-amount">$1,260M</span>
+            </div>
+            <div class="annotation">Marketing, technology, admin salaries, office costs</div>
+        </div>
+
+        <div class="flow-operator">EQUALS (=)</div>
+
+        <div class="flow-box result">
+            <div class="flow-content">
+                <span class="flow-label">Operating Profit</span>
+                <span class="flow-amount">$2,365M</span>
+            </div>
+            <div class="annotation">Profit from operations before tax</div>
+        </div>
+
+        <div class="flow-operator">LESS (−)</div>
+
+        <div class="flow-box calculation">
+            <div class="flow-content">
+                <span class="flow-label">Tax</span>
+                <span class="flow-amount">$150M</span>
+            </div>
+            <div class="annotation">Corporate income tax paid to governments</div>
+        </div>
+
+        <div class="flow-operator">EQUALS (=)</div>
+
+        <div class="flow-box final">
+            <div class="flow-content">
+                <span class="flow-label">NET PROFIT</span>
+                <span class="flow-amount">$2,215M</span>
+            </div>
+            <div class="annotation">Final profit available for shareholders - retained or paid as dividends</div>
+        </div>
+    </div>
+
+    <div class="page-indicator">Page 1 of 5</div>
+</div>
+
+<!-- Page 2: Income Statement Exercise -->
+<div class="page" id="page2">
+    <div class="header">
+        <h1>Income Statement Exercise</h1>
+        <p>Practice preparing an income statement in published format</p>
+    </div>
+
+    <div class="exercise-container">
+        <h2 class="exercise-title">Tech Solutions Ltd - Year Ending 31 December 2024</h2>
+        
+        <p style="margin-bottom: 20px; font-size: 18px; color: #1e40af;">
+            <strong>Task:</strong> Prepare the Income Statement using the information below in the correct published format with TWO columns (workings and final amounts).
+        </p>
+
+        <table class="data-table">
+            <tr>
+                <td>Revenue (Sales)</td>
+                <td>£850,000</td>
+            </tr>
+            <tr>
+                <td>Opening Inventory</td>
+                <td>£45,000</td>
+            </tr>
+            <tr>
+                <td>Purchases</td>
+                <td>£420,000</td>
+            </tr>
+            <tr>
+                <td>Closing Inventory</td>
+                <td>£52,000</td>
+            </tr>
+            <tr>
+                <td>Wages and Salaries</td>
+                <td>£125,000</td>
+            </tr>
+            <tr>
+                <td>Rent and Rates</td>
+                <td>£38,000</td>
+            </tr>
+            <tr>
+                <td>Marketing and Advertising</td>
+                <td>£45,000</td>
+            </tr>
+            <tr>
+                <td>Depreciation</td>
+                <td>£12,000</td>
+            </tr>
+            <tr>
+                <td>Other Expenses</td>
+                <td>£28,000</td>
+            </tr>
+            <tr>
+                <td>Corporation Tax Rate</td>
+                <td>20%</td>
+            </tr>
+        </table>
+
+        <button class="show-answer-btn" onclick="toggleAnswer('answer2')">Show Answer</button>
+
+        <div class="answer-section" id="answer2">
+            <h3 style="color: #1e40af; font-size: 24px; margin-bottom: 20px;">✓ Solution - Published Format</h3>
+            
+            <table class="financial-statement-table">
+                <thead>
+                    <tr>
+                        <th>Tech Solutions Ltd - Income Statement for Year Ending 31.12.2024</th>
+                        <th>£000s</th>
+                        <th>£000s</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Revenue</strong></td>
+                        <td></td>
+                        <td>850</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Opening Inventory</td>
+                        <td>45</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Add: Purchases</td>
+                        <td>420</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Less: Closing Inventory</td>
+                        <td>(52)</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1 subtotal">
+                        <td><strong>Cost of Sales</strong></td>
+                        <td></td>
+                        <td>(413)</td>
+                    </tr>
+                    <tr class="subtotal">
+                        <td><strong>GROSS PROFIT</strong></td>
+                        <td></td>
+                        <td>437</td>
+                    </tr>
+                    <tr class="section-header">
+                        <td colspan="3">Operating Expenses</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Wages and Salaries</td>
+                        <td>125</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Rent and Rates</td>
+                        <td>38</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Marketing and Advertising</td>
+                        <td>45</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Depreciation</td>
+                        <td>12</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Other Expenses</td>
+                        <td>28</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1 subtotal">
+                        <td><strong>Total Operating Expenses</strong></td>
+                        <td></td>
+                        <td>(248)</td>
+                    </tr>
+                    <tr class="subtotal">
+                        <td><strong>OPERATING PROFIT</strong></td>
+                        <td></td>
+                        <td>189</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Less: Corporation Tax (20%)</strong></td>
+                        <td></td>
+                        <td>(37.8)</td>
+                    </tr>
+                    <tr class="total">
+                        <td><strong>NET PROFIT</strong></td>
+                        <td></td>
+                        <td>151.2</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Key Calculations:</strong><br>
+                • Cost of Sales = Opening Inventory (£45k) + Purchases (£420k) - Closing Inventory (£52k) = <strong>£413k</strong><br>
+                • Gross Profit = Revenue (£850k) - Cost of Sales (£413k) = <strong>£437k</strong><br>
+                • Operating Profit = Gross Profit (£437k) - Operating Expenses (£248k) = <strong>£189k</strong><br>
+                • Tax = 20% × £189k = <strong>£37.8k</strong><br>
+                • Net Profit = Operating Profit (£189k) - Tax (£37.8k) = <strong>£151.2k</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-indicator">Page 2 of 5</div>
+</div>
+
+<!-- Page 3: Balance Sheet Visual -->
+<div class="page" id="page3">
+    <div class="header">
+        <h1>Balance Sheet Visual Guide</h1>
+        <p>Apple's financial position at a point in time</p>
+        <div class="company-tag">APPLE INC. - September 2024</div>
+    </div>
+
+    <div class="balance-container">
+        <!-- Assets Side -->
+        <div class="balance-side">
+            <h2>ASSETS</h2>
+            <p style="text-align: center; color: #6b7280; margin-bottom: 20px; font-style: italic;">
+                What the company owns
+            </p>
+
+            <div class="balance-section non-current">
+                <div class="section-title">Non-Current Assets (Fixed Assets)</div>
+                <div class="section-items">
+                    <div class="item-row">
+                        <span>Property & Equipment</span>
+                        <span>$45,000M</span>
+                    </div>
+                    <div class="item-row">
+                        <span>Intangible Assets (Patents, Trademarks)</span>
+                        <span>$155,000M</span>
+                    </div>
+                    <div class="item-row total">
+                        <span>Total Non-Current Assets</span>
+                        <span>$200,000M</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="balance-section current">
+                <div class="section-title">Current Assets</div>
+                <div class="section-items">
+                    <div class="item-row">
+                        <span>Cash & Marketable Securities</span>
+                        <span>$162,000M</span>
+                    </div>
+                    <div class="item-row">
+                        <span>Accounts Receivable</span>
+                        <span>$32,000M</span>
+                    </div>
+                    <div class="item-row">
+                        <span>Inventory</span>
+                        <span>$6,500M</span>
+                    </div>
+                    <div class="item-row">
+                        <span>Other Current Assets</span>
+                        <span>$14,500M</span>
+                    </div>
+                    <div class="item-row total">
+                        <span>Total Current Assets</span>
+                        <span>$165,000M</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grand-total">
+                TOTAL ASSETS: $365,000M
+            </div>
+        </div>
+
+        <!-- Liabilities + Equity Side -->
+        <div class="balance-side">
+            <h2>LIABILITIES + EQUITY</h2>
+            <p style="text-align: center; color: #6b7280; margin-bottom: 20px; font-style: italic;">
+                What the company owes & owner's stake
+            </p>
+
+            <div class="balance-section" style="border-left-color: #ef4444; background: #fee2e2;">
+                <div class="section-title">Non-Current Liabilities</div>
+                <div class="section-items">
+                    <div class="item-row">
+                        <span>Long-term Debt</span>
+                        <span>$95,000M</span>
+                    </div>
+                    <div class="item-row total">
+                        <span>Total Non-Current Liabilities</span>
+                        <span>$95,000M</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="balance-section" style="border-left-color: #f97316; background: #ffedd5;">
+                <div class="section-title">Current Liabilities</div>
+                <div class="section-items">
+                    <div class="item-row">
+                        <span>Accounts Payable</span>
+                        <span>$58,000M</span>
+                    </div>
+                    <div class="item-row">
+                        <span>Short-term Debt & Accrued Expenses</span>
+                        <span>$105,000M</span>
+                    </div>
+                    <div class="item-row total">
+                        <span>Total Current Liabilities</span>
+                        <span>$163,000M</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="balance-section equity">
+                <div class="section-title">Shareholders' Equity</div>
+                <div class="section-items">
+                    <div class="item-row">
+                        <span>Share Capital</span>
+                        <span>$73,000M</span>
+                    </div>
+                    <div class="item-row">
+                        <span>Retained Earnings</span>
+                        <span>$34,000M</span>
+                    </div>
+                    <div class="item-row total">
+                        <span>Total Equity</span>
+                        <span>$107,000M</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grand-total">
+                TOTAL LIABILITIES + EQUITY: $365,000M
+            </div>
+        </div>
+    </div>
+
+    <div style="max-width: 800px; margin: 40px auto; padding: 25px; background: #e0e7ff; border: 3px solid #4338ca; border-radius: 8px; text-align: center;">
+        <h3 style="color: #1e40af; font-size: 24px; margin-bottom: 15px;">The Accounting Equation</h3>
+        <p style="font-size: 22px; font-weight: 700;">
+            Assets ($365,000M) = Liabilities ($258,000M) + Equity ($107,000M)
+        </p>
+        <p style="margin-top: 15px; color: #4b5563;">
+            The balance sheet always balances! Everything the company owns (assets) is financed by either borrowing (liabilities) or owners' investment (equity).
+        </p>
+    </div>
+
+    <div class="page-indicator">Page 3 of 5</div>
+</div>
+
+<!-- Page 4: Balance Sheet Exercise -->
+<div class="page" id="page4">
+    <div class="header">
+        <h1>Balance Sheet Exercise</h1>
+        <p>Practice preparing a balance sheet in published format</p>
+    </div>
+
+    <div class="exercise-container">
+        <h2 class="exercise-title">Retail Solutions Ltd - As at 31 December 2024</h2>
+        
+        <p style="margin-bottom: 20px; font-size: 18px; color: #1e40af;">
+            <strong>Task:</strong> Prepare the Balance Sheet in published format with TWO columns. Calculate Working Capital and verify the accounting equation.
+        </p>
+
+        <table class="data-table">
+            <tr>
+                <td>Premises (Buildings)</td>
+                <td>£250,000</td>
+            </tr>
+            <tr>
+                <td>Equipment</td>
+                <td>£80,000</td>
+            </tr>
+            <tr>
+                <td>Vehicles</td>
+                <td>£45,000</td>
+            </tr>
+            <tr>
+                <td>Inventory (Stock)</td>
+                <td>£62,000</td>
+            </tr>
+            <tr>
+                <td>Trade Receivables (Debtors)</td>
+                <td>£48,000</td>
+            </tr>
+            <tr>
+                <td>Cash at Bank</td>
+                <td>£35,000</td>
+            </tr>
+            <tr>
+                <td>Trade Payables (Creditors)</td>
+                <td>£52,000</td>
+            </tr>
+            <tr>
+                <td>Bank Overdraft</td>
+                <td>£18,000</td>
+            </tr>
+            <tr>
+                <td>Long-term Loan</td>
+                <td>£150,000</td>
+            </tr>
+            <tr>
+                <td>Share Capital</td>
+                <td>£200,000</td>
+            </tr>
+            <tr>
+                <td>Retained Earnings</td>
+                <td>£100,000</td>
+            </tr>
+        </table>
+
+        <button class="show-answer-btn" onclick="toggleAnswer('answer4')">Show Answer</button>
+
+        <div class="answer-section" id="answer4">
+            <h3 style="color: #1e40af; font-size: 24px; margin-bottom: 20px;">✓ Solution - Published Format</h3>
+            
+            <table class="financial-statement-table">
+                <thead>
+                    <tr>
+                        <th>Retail Solutions Ltd - Balance Sheet as at 31.12.2024</th>
+                        <th>£000s</th>
+                        <th>£000s</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="section-header">
+                        <td colspan="3">NON-CURRENT ASSETS (Fixed Assets)</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Premises</td>
+                        <td>250</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Equipment</td>
+                        <td>80</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Vehicles</td>
+                        <td>45</td>
+                        <td></td>
+                    </tr>
+                    <tr class="subtotal">
+                        <td><strong>Total Non-Current Assets</strong></td>
+                        <td></td>
+                        <td>375</td>
+                    </tr>
+                    <tr class="section-header">
+                        <td colspan="3">CURRENT ASSETS</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Inventory</td>
+                        <td>62</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Trade Receivables</td>
+                        <td>48</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Cash at Bank</td>
+                        <td>35</td>
+                        <td></td>
+                    </tr>
+                    <tr class="subtotal">
+                        <td><strong>Total Current Assets</strong></td>
+                        <td></td>
+                        <td>145</td>
+                    </tr>
+                    <tr class="section-header">
+                        <td colspan="3">CURRENT LIABILITIES</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Trade Payables</td>
+                        <td>52</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Bank Overdraft</td>
+                        <td>18</td>
+                        <td></td>
+                    </tr>
+                    <tr class="subtotal">
+                        <td><strong>Total Current Liabilities</strong></td>
+                        <td></td>
+                        <td>(70)</td>
+                    </tr>
+                    <tr class="subtotal" style="background: #bfdbfe;">
+                        <td><strong>WORKING CAPITAL (CA - CL)</strong></td>
+                        <td></td>
+                        <td>75</td>
+                    </tr>
+                    <tr class="section-header">
+                        <td colspan="3">NON-CURRENT LIABILITIES</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Long-term Loan</td>
+                        <td></td>
+                        <td>(150)</td>
+                    </tr>
+                    <tr class="total" style="background: #a7f3d0;">
+                        <td><strong>NET ASSETS</strong></td>
+                        <td></td>
+                        <td>300</td>
+                    </tr>
+                    <tr class="section-header">
+                        <td colspan="3">FINANCED BY: EQUITY</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Share Capital</td>
+                        <td>200</td>
+                        <td></td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Retained Earnings</td>
+                        <td>100</td>
+                        <td></td>
+                    </tr>
+                    <tr class="total">
+                        <td><strong>TOTAL EQUITY</strong></td>
+                        <td></td>
+                        <td>300</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Key Calculations & Verification:</strong><br>
+                • <strong>Total Assets</strong> = Non-Current (£375k) + Current (£145k) = <strong>£520k</strong><br>
+                • <strong>Total Liabilities</strong> = Current (£70k) + Non-Current (£150k) = <strong>£220k</strong><br>
+                • <strong>Net Assets</strong> = Total Assets (£520k) - Total Liabilities (£220k) = <strong>£300k</strong><br>
+                • <strong>Total Equity</strong> = Share Capital (£200k) + Retained Earnings (£100k) = <strong>£300k</strong><br>
+                • <strong>Working Capital</strong> = Current Assets (£145k) - Current Liabilities (£70k) = <strong>£75k</strong><br><br>
+                ✓ <strong>Accounting Equation Verified:</strong> Net Assets (£300k) = Total Equity (£300k) ✓
+            </div>
+        </div>
+    </div>
+
+    <div class="page-indicator">Page 4 of 5</div>
+</div>
+
+<!-- Page 5: Cash Flow Statement -->
+<div class="page" id="page5">
+    <div class="header">
+        <h1>Cash Flow Statement</h1>
+        <p>Tracking actual cash movements in a business</p>
+    </div>
+
+    <div class="exercise-container">
+        <h2 class="exercise-title">Nicky's Sewing Business - May to October 2024</h2>
+        
+        <p style="margin-bottom: 20px; font-size: 18px; color: #1e40af;">
+            <strong>Scenario:</strong> Nicky runs a small sewing business. Track her cash flow from May to October and calculate her monthly net cash flow and closing balance.
+        </p>
+
+        <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border: 2px solid #d1d5db;">
+            <strong style="color: #1e40af;">Monthly Activities:</strong>
+            <ol style="margin: 15px 0; padding-left: 25px; line-height: 2;">
+                <li>Opening balance in May: £20 in her bank account</li>
+                <li>Gets paid £150/month from part-time job at Top Shop</li>
+                <li>Rent: £200/month</li>
+                <li>Broadband: £10/month</li>
+                <li>In May: Spends £50 on materials, sells clothes on eBay for £150</li>
+                <li>In June: Spends £50 on materials, sells for £100</li>
+                <li>In July: Sewing machine breaks, buys new one for £50. Spends £75 on materials</li>
+                <li>In August & September: Spends £75/month on materials</li>
+                <li>In July: Receives £150 from eBay sales. In August: £200. In September: £175</li>
+                <li>In October: Doesn't make clothes, just spends £25 on materials, sells for £50</li>
+            </ol>
+        </div>
+
+        <button class="show-answer-btn" onclick="toggleAnswer('answer5')">Show Answer</button>
+
+        <div class="answer-section" id="answer5">
+            <h3 style="color: #1e40af; font-size: 24px; margin-bottom: 20px;">✓ Complete Cash Flow Statement</h3>
+            
+            <table class="financial-statement-table">
+                <thead>
+                    <tr>
+                        <th>Nicky's Sewing Business - Cash Flow</th>
+                        <th>MAY</th>
+                        <th>JUN</th>
+                        <th>JUL</th>
+                        <th>AUG</th>
+                        <th>SEP</th>
+                        <th>OCT</th>
+                        <th>TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>OPENING BALANCE</strong></td>
+                        <td>20</td>
+                        <td>60</td>
+                        <td>50</td>
+                        <td>15</td>
+                        <td>80</td>
+                        <td>120</td>
+                        <td></td>
+                    </tr>
+                    <tr class="section-header">
+                        <td colspan="8">INCOME / RECEIPTS</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Top Shop Job</td>
+                        <td>150</td>
+                        <td>150</td>
+                        <td>150</td>
+                        <td>150</td>
+                        <td>150</td>
+                        <td>150</td>
+                        <td>900</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>eBay Sales</td>
+                        <td>150</td>
+                        <td>100</td>
+                        <td>150</td>
+                        <td>200</td>
+                        <td>175</td>
+                        <td>50</td>
+                        <td>825</td>
+                    </tr>
+                    <tr class="subtotal">
+                        <td><strong>TOTAL RECEIPTS</strong></td>
+                        <td>300</td>
+                        <td>250</td>
+                        <td>300</td>
+                        <td>350</td>
+                        <td>325</td>
+                        <td>200</td>
+                        <td>1,725</td>
+                    </tr>
+                    <tr class="section-header">
+                        <td colspan="8">EXPENDITURE / PAYMENTS</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Rent</td>
+                        <td>200</td>
+                        <td>200</td>
+                        <td>200</td>
+                        <td>200</td>
+                        <td>200</td>
+                        <td>200</td>
+                        <td>1,200</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Broadband</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>60</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Materials</td>
+                        <td>50</td>
+                        <td>50</td>
+                        <td>75</td>
+                        <td>75</td>
+                        <td>75</td>
+                        <td>25</td>
+                        <td>350</td>
+                    </tr>
+                    <tr class="indent-1">
+                        <td>Sewing Machine</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>50</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>50</td>
+                    </tr>
+                    <tr class="subtotal">
+                        <td><strong>TOTAL PAYMENTS</strong></td>
+                        <td>260</td>
+                        <td>260</td>
+                        <td>335</td>
+                        <td>285</td>
+                        <td>285</td>
+                        <td>235</td>
+                        <td>1,660</td>
+                    </tr>
+                    <tr class="subtotal" style="background: #fef3c7;">
+                        <td><strong>MONTHLY NET CASH FLOW</strong></td>
+                        <td>40</td>
+                        <td>(10)</td>
+                        <td>(35)</td>
+                        <td>65</td>
+                        <td>40</td>
+                        <td>(35)</td>
+                        <td>65</td>
+                    </tr>
+                    <tr class="total">
+                        <td><strong>CLOSING BALANCE</strong></td>
+                        <td>60</td>
+                        <td>50</td>
+                        <td>15</td>
+                        <td>80</td>
+                        <td>120</td>
+                        <td>85</td>
+                        <td>85</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Key Insights from the Cash Flow:</strong><br>
+                • <strong>June:</strong> Negative cash flow (−£10) because sales dropped to £100 while costs remained high<br>
+                • <strong>July:</strong> Major negative cash flow (−£35) due to £50 sewing machine purchase + £75 materials<br>
+                • <strong>August:</strong> Strong recovery (+£65) with £200 in sales and no major purchases<br>
+                • <strong>Overall:</strong> Started with £20, ended with £85 = <strong>+£65 net cash increase</strong> over 6 months<br><br>
+                💡 <strong>Lesson:</strong> Even profitable months can show negative cash flow when big purchases are made (capital expenditure). This is why businesses need cash reserves!
+            </div>
+        </div>
+    </div>
+
+    <div class="page-indicator">Page 5 of 5</div>
+</div>
+
+<!-- Navigation -->
+<div class="navigation">
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+</div>
+
+<script>
+    let currentPage = 1;
+    const totalPages = 5;
+
+    function showPage(pageNum) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+
+        document.getElementById('page' + pageNum).classList.add('active');
+
+        document.getElementById('prevBtn').disabled = pageNum === 1;
+        document.getElementById('nextBtn').disabled = pageNum === totalPages;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changePage(direction) {
+        currentPage += direction;
+        if (currentPage < 1) currentPage = 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+        showPage(currentPage);
+    }
+
+    function toggleAnswer(answerId) {
+        const answerSection = document.getElementById(answerId);
+        answerSection.classList.toggle('show');
+        
+        const button = event.target;
+        if (answerSection.classList.contains('show')) {
+            button.textContent = 'Hide Answer';
+            button.style.background = '#dc2626';
+        } else {
+            button.textContent = 'Show Answer';
+            button.style.background = '#059669';
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') changePage(-1);
+        if (e.key === 'ArrowRight') changePage(1);
+    });
+
+    showPage(1);
+</script>
+```
+
+</body>
+</html>
